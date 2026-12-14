@@ -15,7 +15,7 @@ Rob Fraser's shared app docs site on GitHub Pages: privacy policies and support 
 ## House rules
 - Every change keeps `scripts/check.py` passing; a new page gets linked and checked.
 - User-visible changes stay unmerged until Fraze reviews them. Never merge on your own.
-- No secrets. Branch + PR; never push to `main`. Don't add GitHub Actions workflows.
+- No secrets. Branch + PR; never push to `main`. CI runs only on Fraze's self-hosted runners (Mac mini; Fraser PC for Windows) because the Actions budget is $0: keep the author gate in `.github/workflows/`, update the CI check when the repo's check changes, and never use GitHub-hosted runners or `pull_request_target`.
 
 ## Check before done (required)
 Follow `.agents/skills/check-before-done`. In short:
