@@ -2,7 +2,7 @@ name: Link check
 
 # Self-hosted only: the GitHub Actions budget is $0, so nothing runs on GitHub-hosted runners.
 # Author gate (Fraze, 14 Dec 2026): jobs run for pushes to main, manual runs, and same-repo PRs
-# opened by robFraser1111, mtpr or dependabot[bot]. Fork and outside PRs are skipped.
+# opened by robFraser1111, mtpr, dependabot[bot] or cursor[bot]. Fork and outside PRs are skipped.
 # Public repo: fork PRs also need approval for all outside contributors (repo setting).
 # Never switch this to pull_request_target.
 
@@ -29,7 +29,7 @@ jobs:
     if: >-
       github.event_name != 'pull_request' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["robFraser1111","mtpr","dependabot[bot]"]'), github.event.pull_request.user.login))
+      contains(fromJSON('["robFraser1111","mtpr","dependabot[bot]","cursor[bot]"]'), github.event.pull_request.user.login))
     runs-on: [self-hosted, macOS, mac-mini]
     timeout-minutes: 15
     steps:
